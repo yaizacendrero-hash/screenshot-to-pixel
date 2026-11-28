@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgendaRouteImport } from './routes/agenda'
+import { Route as BandejaRouteImport } from './routes/bandeja'
+import { Route as ConciliacionRouteImport } from './routes/conciliacion'
+import { Route as PresupuestosRouteImport } from './routes/presupuestos'
+import { Route as RevisionesRouteImport } from './routes/revisiones'
+import { Route as TarifasRouteImport } from './routes/tarifas'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgendaRoute = AgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BandejaRoute = BandejaRouteImport.update({
+  id: '/bandeja',
+  path: '/bandeja',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConciliacionRoute = ConciliacionRouteImport.update({
+  id: '/conciliacion',
+  path: '/conciliacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PresupuestosRoute = PresupuestosRouteImport.update({
+  id: '/presupuestos',
+  path: '/presupuestos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevisionesRoute = RevisionesRouteImport.update({
+  id: '/revisiones',
+  path: '/revisiones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TarifasRoute = TarifasRouteImport.update({
+  id: '/tarifas',
+  path: '/tarifas',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/bandeja': typeof BandejaRoute
+  '/conciliacion': typeof ConciliacionRoute
+  '/presupuestos': typeof PresupuestosRoute
+  '/revisiones': typeof RevisionesRoute
+  '/tarifas': typeof TarifasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/bandeja': typeof BandejaRoute
+  '/conciliacion': typeof ConciliacionRoute
+  '/presupuestos': typeof PresupuestosRoute
+  '/revisiones': typeof RevisionesRoute
+  '/tarifas': typeof TarifasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/bandeja': typeof BandejaRoute
+  '/conciliacion': typeof ConciliacionRoute
+  '/presupuestos': typeof PresupuestosRoute
+  '/revisiones': typeof RevisionesRoute
+  '/tarifas': typeof TarifasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agenda'
+    | '/bandeja'
+    | '/conciliacion'
+    | '/presupuestos'
+    | '/revisiones'
+    | '/tarifas'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agenda'
+    | '/bandeja'
+    | '/conciliacion'
+    | '/presupuestos'
+    | '/revisiones'
+    | '/tarifas'
+  id:
+    | '__root__'
+    | '/'
+    | '/agenda'
+    | '/bandeja'
+    | '/conciliacion'
+    | '/presupuestos'
+    | '/revisiones'
+    | '/tarifas'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgendaRoute: typeof AgendaRoute
+  BandejaRoute: typeof BandejaRoute
+  ConciliacionRoute: typeof ConciliacionRoute
+  PresupuestosRoute: typeof PresupuestosRoute
+  RevisionesRoute: typeof RevisionesRoute
+  TarifasRoute: typeof TarifasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +130,59 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agenda': {
+      id: '/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AgendaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bandeja': {
+      id: '/bandeja'
+      path: '/bandeja'
+      fullPath: '/bandeja'
+      preLoaderRoute: typeof BandejaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conciliacion': {
+      id: '/conciliacion'
+      path: '/conciliacion'
+      fullPath: '/conciliacion'
+      preLoaderRoute: typeof ConciliacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/presupuestos': {
+      id: '/presupuestos'
+      path: '/presupuestos'
+      fullPath: '/presupuestos'
+      preLoaderRoute: typeof PresupuestosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revisiones': {
+      id: '/revisiones'
+      path: '/revisiones'
+      fullPath: '/revisiones'
+      preLoaderRoute: typeof RevisionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tarifas': {
+      id: '/tarifas'
+      path: '/tarifas'
+      fullPath: '/tarifas'
+      preLoaderRoute: typeof TarifasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgendaRoute: AgendaRoute,
+  BandejaRoute: BandejaRoute,
+  ConciliacionRoute: ConciliacionRoute,
+  PresupuestosRoute: PresupuestosRoute,
+  RevisionesRoute: RevisionesRoute,
+  TarifasRoute: TarifasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
